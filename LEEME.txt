@@ -7,7 +7,7 @@ TOWRUM — Proyecto Android (New Player One)
 
 Datos de la app:
 - Nombre: TOWRUM
-- ID de la app (applicationId): com.newplayerone.towrix  (provisorio; no se puede cambiar después de publicar)
+- ID de la app (applicationId): com.newplayerone.towrum  (provisorio; no se puede cambiar después de publicar)
 - Versión: 1.1 (versionCode 2)
 - Android mínimo: 7.0 (API 24) · Apunta a Android 16 (API 36)
 - Videos con recompensa opcionales (AdMob). Usa internet solo para esos videos; el juego se puede jugar sin conexión.

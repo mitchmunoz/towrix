@@ -1,4 +1,4 @@
-package com.newplayerone.towrix;
+package com.newplayerone.towrum;
 
 import android.app.Activity;
 import android.content.pm.ApplicationInfo;
@@ -51,7 +51,7 @@ class Ads {
         this.activity = activity;
         this.web = web;
         this.consent = UserMessagingPlatform.getConsentInformation(activity);
-        this.rewardedUnitId = readMeta(activity, "com.newplayerone.towrix.ADMOB_REWARDED_ID");
+        this.rewardedUnitId = readMeta(activity, "com.newplayerone.towrum.ADMOB_REWARDED_ID");
     }
 
     /** Llamar en cada inicio de la app (lo pide Google): consentimiento y luego anuncios. */
