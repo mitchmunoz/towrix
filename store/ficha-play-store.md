@@ -1,4 +1,4 @@
-# TOWRIX: ficha de Google Play
+# TOWRUM: ficha de Google Play
 
 Idioma principal recomendado: **Español (Latinoamérica) – es-419**. Puedes copiar la misma ficha en Español (España) – es-ES.
 
@@ -15,7 +15,7 @@ Todas las capturas son del juego real (versión 1.0).
 ## Nombre de la app (máx. 30)
 
 ```
-TOWRIX: Construye y Derriba
+TOWRUM: Construye y Derriba
 ```
 
 ## Descripción breve (máx. 80)
@@ -27,7 +27,7 @@ Construye tu torre en segundos y derriba la bandera rival. ¡Sin turnos!
 ## Descripción completa (máx. 4000)
 
 ```
-¿Tu torre aguantaría? En TOWRIX tienes segundos para construir, se apagan las 5 luces de largada… ¡y empieza la batalla por derribar la bandera rival!
+¿Tu torre aguantaría? En TOWRUM tienes segundos para construir, se apagan las 5 luces de largada… ¡y empieza la batalla por derribar la bandera rival!
 
 🏗️ CONSTRUYE CONTRARRELOJ
 Arma tu torre vista desde arriba con ladrillos, bases, pilares, torres y escudos. Cada pieza cuesta presupuesto y el reloj no perdona. Tu bandera queda en la columna más alta: piensa bien dónde ponerla.

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>TOWRIX</title>
-<meta name="description" content="TOWRIX: construye tu torre, derriba la bandera rival. Un juego de New Player One.">
+<title>TOWRUM</title>
+<meta name="description" content="TOWRUM: construye tu torre, derriba la bandera rival. Un juego de New Player One.">
 <meta name="theme-color" content="#12081f">
 <style>
   /* Bungee (SIL OFL 1.1, The Bungee Project Authors), subconjunto latino incrustado: funciona sin internet */
@@ -1937,15 +1937,15 @@ function introObra(){
 }
 function endSplash(){if(G.mode!=='splash')return;const sp=$('splash');sp.classList.add('out');setTimeout(()=>sp.classList.add('hide'),450);showTitle();}
 $('splash').addEventListener('click',()=>{if(performance.now()-G.splashT0>1200)endSplash();});
-/* ---- logo TOWRIX que se arma con vigas, tuercas, tornillos y bandera ---- */
+/* ---- logo TOWRUM que se arma con vigas, tuerca, tornillos y bandera ---- */
 const LOGO=(()=>{const P=[];const off=i=>i*6.2;
   const pl=(li,arr,m)=>arr.forEach(a=>P.push({li,k:'pl',x1:a[0]+off(li),y1:a[1],x2:a[2]+off(li),y2:a[3],m:a[4]||m}));
   pl(0,[[0,.6,5,.6],[2.5,.6,2.5,7]],'w');
   P.push({li:1,k:'nut',cx:2.5+off(1),cy:3.5,r:3.3});
   pl(2,[[.5,0,1.3,7],[4.5,0,3.7,7],[1.3,7,2.5,2.8],[3.7,7,2.5,2.8]],'s');
   pl(3,[[.6,0,.6,7],[.1,.6,4.1,.6],[.1,3.6,4.1,3.6],[4.3,.1,4.3,4.1],[2.1,3.6,4.7,7]],'w');
-  pl(4,[[2.5,0,2.5,7],[.8,.6,4.2,.6],[.8,6.4,4.2,6.4]],'s');
-  pl(5,[[.3,0,4.7,7,'w'],[4.7,0,.3,7,'s']]);
+  pl(4,[[.6,0,.6,6.4],[4.4,0,4.4,6.4],[.1,6.4,4.9,6.4]],'s');                         // U
+  pl(5,[[.5,0,.5,7],[4.5,0,4.5,7],[.7,.4,2.5,4.6,'s'],[4.3,.4,2.5,4.6,'s']],'w');      // M
   P.forEach((p,i)=>{p.ts=.15+i*.11;p.r0=Math.sin(i*7.3)*1.4;p.dx=Math.sin(i*3.1)*3;});
   return P;})();
 const LOGO_DUR=LOGO[LOGO.length-1].ts+1.1;
@@ -1974,7 +1974,7 @@ function drawPlank(g,len,th,m,i,sk,u){
     g.strokeStyle='#37474f';g.lineWidth=r*.25;g.beginPath();g.moveTo(-r*.6,0);g.lineTo(r*.6,0);g.moveTo(0,-r*.6);g.lineTo(0,r*.6);g.stroke();g.restore();}
   if(m==='w'&&sk>=1&&len>3*u){g.fillStyle='#cfd8dc';g.strokeStyle='#546e7a';g.lineWidth=1;for(const ny of [-th*.2,th*.2]){g.beginPath();g.arc(0,ny,th*.08,0,7);g.fill();g.stroke();}}
 }
-const LOGO_SET=LOGO[LOGO.length-1].ts+.7;let LOGOC=null;
+const LOGO_SET=LOGO[LOGO.length-1].ts+.85;let LOGOC=null;
 function drawLogo(c,t,quiet){
   const g=c.getContext('2d'),w=c.width,h=c.height,u=w/38,ox=u*1,oy=h/2-1.6*u;
   g.clearRect(0,0,w,h);
@@ -1996,6 +1996,12 @@ function drawLogoPieces(g,t,quiet,u,ox,oy){
     if(p.k==='nut'){g.translate(ox+p.cx*u+dx,oy+p.cy*u+dy);g.rotate((1-e)*8);const z=.4+.6*e;g.scale(z,z);drawNut(g,p.r*u);}
     else{const x1=ox+p.x1*u,y1=oy+p.y1*u,x2=ox+p.x2*u,y2=oy+p.y2*u;g.translate((x1+x2)/2+dx,(y1+y2)/2+dy);g.rotate(Math.atan2(y2-y1,x2-x1)+rot);drawPlank(g,Math.hypot(x2-x1,y2-y1)+1.1*u,1.1*u,p.m,i,sk,u);}
     g.restore();
+    // polvo al aterrizar (sin estado: depende solo del tiempo)
+    const dk=(t-p.ts-.38)/.4;
+    if(dk>0&&dk<1){const bx=ox+(p.k==='nut'?p.cx:Math.max(p.x1,p.x2)*.5+Math.min(p.x1,p.x2)*.5)*u,by=oy+(p.k==='nut'?p.cy+p.r:Math.max(p.y1,p.y2)+.55)*u;
+      g.save();g.globalAlpha=(1-dk)*.55;g.fillStyle=p.m==='s'?'#e6ff8a':'#f2d2a4';
+      for(let q=0;q<6;q++){const a=Math.PI*(q/5),r=u*(.25+.35*dk);g.beginPath();g.arc(bx+Math.cos(a)*u*(.6+1.9*dk)*(q%2?1:-1),by-Math.sin(a)*u*.9*dk,r,0,7);g.fill();}
+      g.restore();}
   });
 }
 function drawLogoFlag(g,t,quiet,w,h,u,ox,oy){
@@ -2003,7 +2009,7 @@ function drawLogoFlag(g,t,quiet,w,h,u,ox,oy){
   if(fk>0){
     if(!quiet&&!LOGO_SFX.has('f')){LOGO_SFX.add('f');sfx('flagpop');}
     const e=fk<1?1+2.7*Math.pow(fk-1,3)+1.7*Math.pow(fk-1,2):1;
-    const px=ox+(4*6.2+2.5)*u,py=oy-.1*u,ph=3.2*u*e;
+    const px=ox+(4*6.2+4.4)*u,py=oy-.1*u,ph=3.2*u*e;
     g.strokeStyle='#cfd8dc';g.lineWidth=u*.22;g.beginPath();g.moveTo(px,py);g.lineTo(px,py-ph);g.stroke();
     g.fillStyle='#ffd400';g.beginPath();g.arc(px,py-ph,u*.22,0,7);g.fill();
     const fw=2.6*u*e,fh=1.6*u*e;g.save();g.translate(px+u*.1,py-ph+u*.1);
@@ -2256,7 +2262,7 @@ function showHelp(){
   <div class="btns"><button class="b alt" data-act="close">VOLVER</button></div>`);
 }
 function showCredits(){
-  showCard(`<h2>CRÉDITOS</h2><p><b>TOWRIX</b><br>Un juego de New Player One</p><p>Diseño y producción: Mitchel Muñoz Zúñiga<br>Desarrollo: New Player One + Claude</p><p>Música de batalla original: "Obra en Obra" y "Derrumbe" (New Player One)<br>Menús (dominio público, interpretadas por el juego desde la partitura): Satie, <i>Gymnopédie n.º 1</i> · Beethoven, <i>Para Elisa</i> y <i>Oda a la alegría</i> · Pachelbel, <i>Canon en re</i> · Petzold, <i>Minueto en sol</i> · Brahms, <i>Canción de cuna</i></p><p style="font-size:13px;opacity:.8">Tipografía Bungee © The Bungee Project Authors, licencia SIL Open Font License 1.1</p><p style="opacity:.6;font-size:13px">Versión 1.0 · 2026</p><div class="btns"><button class="b alt" data-act="close">VOLVER</button></div>`);
+  showCard(`<h2>CRÉDITOS</h2><p><b>TOWRUM</b><br>Un juego de New Player One</p><p>Diseño y producción: Mitchel Muñoz Zúñiga<br>Desarrollo: New Player One + Claude</p><p>Música de batalla original: "Obra en Obra" y "Derrumbe" (New Player One)<br>Menús (dominio público, interpretadas por el juego desde la partitura): Satie, <i>Gymnopédie n.º 1</i> · Beethoven, <i>Para Elisa</i> y <i>Oda a la alegría</i> · Pachelbel, <i>Canon en re</i> · Petzold, <i>Minueto en sol</i> · Brahms, <i>Canción de cuna</i></p><p style="font-size:13px;opacity:.8">Tipografía Bungee © The Bungee Project Authors, licencia SIL Open Font License 1.1</p><p style="opacity:.6;font-size:13px">Versión 1.1 · 2026</p><div class="btns"><button class="b alt" data-act="close">VOLVER</button></div>`);
 }
 function pause(){G.paused=true;sfx('back');showCard(`<h2>PAUSA</h2><div class="btns"><button class="b lime" data-act="resume">CONTINUAR</button><button class="b alt" data-act="retry">REINICIAR</button><button class="b alt" data-act="menu">SALIR AL MENÚ</button></div>`,()=>ACT.resume());}
 function showResult(){

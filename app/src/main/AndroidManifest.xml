@@ -23,7 +23,7 @@
             android:name="com.newplayerone.towrix.ADMOB_REWARDED_ID"
             android:value="${admobRewardedId}" />
 
-        <!-- TOWRIX se juega en vertical y en horizontal (la batalla se ve más grande en horizontal).
+        <!-- TOWRUM se juega en vertical y en horizontal (la batalla se ve más grande en horizontal).
              configChanges evita que el juego se reinicie al girar el celular. -->
         <activity
             android:name=".MainActivity"

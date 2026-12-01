@@ -35,7 +35,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * Los IDs vienen del AndroidManifest (ver app/build.gradle y gradle.properties).
  */
 class Ads {
-    private static final String TAG = "TowrixAds";
+    private static final String TAG = "TowrumAds";
 
     private final Activity activity;
     private final WebView web;

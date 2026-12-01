@@ -15,8 +15,8 @@ android {
         targetSdk 36
         // Cada vez que subas una actualización: suma 1 a versionCode (2, 3, 4...)
         // y cambia versionName ("0.7", "1.0"...).
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.1"
 
         // IDs de AdMob para la versión publicada (release): se leen de gradle.properties
         manifestPlaceholders = [
