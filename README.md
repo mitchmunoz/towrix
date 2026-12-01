@@ -2,7 +2,7 @@
 
 Juego de **New Player One**: construyes tu torre vista desde arriba, te subes a la cima y, cuando se apagan las luces de largada, derribas la bandera rival en una batalla en tiempo real.
 
-- **Versión actual:** 1.1 · versionCode 2 (nuevo nombre: TOWRUM, antes TOWRIX)
+- **Versión actual:** 1.2 · versionCode 3 (material visible en la construcción y 11 piezas de música clásica)
 - **Paquete:** `com.newplayerone.towrix` (provisorio, ver nota abajo)
 - **Plataformas:** Android (contenedor WebView nativo, sin Capacitor ni npm). iOS más adelante.
 - **Prototipo jugable (privado):** https://claude.ai/artifact/9ev1p5yQgcGAR4uSbiEHZM

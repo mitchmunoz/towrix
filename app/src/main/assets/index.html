@@ -483,15 +483,50 @@ const CUNA=(()=>{const ev=[[0,64,.5],[.5,64,.5],[1,67,2],[3,64,.5],[3.5,64,.5],[
   [48,48,48,53,43,43,43,48].forEach((b,i)=>{ev.push([i*3,b,3,.17]);ev.push([i*3+1,b+16,1.8,.05]);ev.push([i*3+1,b+19,1.8,.05]);});
   return{n:'Canción de cuna',a:'J. Brahms (1868)',bpm:76,len:24,ev};})();
 GYMNO.n='Gymnopédie n.º 1';GYMNO.a='E. Satie (1888)';ELISA.n='Para Elisa';ELISA.a='L. v. Beethoven (1810)';
-const PLAYLIST=[GYMNO,ELISA,CANON,ODA,MINUET,CUNA];
-let clsOn=false,clsBus=null,clsTimer=null,NP=null,plIdx=-1,clsQ=[],clsQi=0;
-function piano(f,t,dur,vol,dest){const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;
-  const g2=AC.createGain();g2.gain.value=.25;o2.connect(g2);g2.connect(g);o.connect(g);g.connect(dest);
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(vol*.5,t+.25);g.gain.exponentialRampToValueAtTime(.0001,t+dur+1.2);
-  o.start(t);o2.start(t);o.stop(t+dur+1.3);o2.stop(t+dur+1.3);}
+// Mozart, Pequeña serenata nocturna K. 525 (1787). Pulsos en corcheas.
+const NACHT=(()=>{const ev=[],M=(b,n,d)=>ev.push([b,n,d,.15]);
+  for(const o of [0,32]){const k=o?12:0;
+    M(o,67+k,2);M(o+3,62+k,1);M(o+4,67+k,2);M(o+7,62+k,1);[67,62,67,71].forEach((n,i)=>M(o+8+i,n+k,1));M(o+12,74+k,4);
+    M(o+16,72+k,2);M(o+19,69+k,1);M(o+20,72+k,2);M(o+23,69+k,1);[72,69,66,69].forEach((n,i)=>M(o+24+i,n+k,1));M(o+28,62+k,4);
+    for(let h=0;h<8;h++){const t=o+h*4,G=h<4;ev.push([t,G?(h%2?50:43):(h%2?45:50),4,.17]);(G?[55,59,62]:[54,60,62]).forEach(n=>ev.push([t,n,1.4,.045]));}}
+  return{n:'Pequeña serenata nocturna',a:'W. A. Mozart (1787)',bpm:250,len:64,ev};})();
+// Grieg, En la gruta del rey de la montaña (1875). Corcheas; la segunda vuelta sube una octava.
+const REYMONT=(()=>{const ev=[];const A=[[0,59,1],[1,61,1],[2,62,1],[3,64,1],[4,66,1],[5,62,1],[6,66,2],[8,65,1],[9,61,1],[10,65,2],[12,64,1],[13,60,1],[14,64,2],
+    [16,59,1],[17,61,1],[18,62,1],[19,64,1],[20,66,1],[21,62,1],[22,66,1],[23,71,1],[24,69,1],[25,66,1],[26,62,1],[27,66,1],[28,69,4]];
+  for(const o of [0,32]){for(const [b,n,d] of A)ev.push([o+b,n+(o?12:0),d*.8,o?.17:.13]);for(let q=0;q<16;q++)ev.push([o+q*2,q%2?42:47,.6,.18]);}
+  return{n:'En la gruta del rey de la montaña',a:'E. Grieg (1875)',bpm:250,len:64,ev};})();
+// Bach, Preludio en do mayor BWV 846 (1722). Semicorcheas: arpegio de 5 notas, dos veces por compás.
+const PRELUDIO=(()=>{const ev=[];const C=[[60,64,67,72,76],[60,62,69,74,77],[59,62,67,74,77],[60,64,67,72,76],[60,64,69,76,81],[60,62,66,69,74],[59,62,67,74,79],[59,60,64,67,72]];
+  C.forEach((c,b)=>{for(let h=0;h<2;h++){const t=b*16+h*8;ev.push([t,c[0],8,.12]);ev.push([t+1,c[1],7,.1]);
+    for(let r=0;r<2;r++)for(let j=0;j<3;j++)ev.push([t+2+r*3+j,c[2+j],1.1,.11]);}});
+  return{n:'Preludio en do mayor',a:'J. S. Bach (1722)',bpm:300,len:128,ev};})();
+// Beethoven, Sonata «Claro de luna», 1.er mov. (1801). Tresillos de corchea.
+const CLARO=(()=>{const ev=[];
+  const bars=[[[37,49,12]],[[35,47,12]],[[33,45,6],[30,42,6,6]],[[32,44,12]]],tri=[[[56,61,64],[56,61,64],[56,61,64],[56,61,64]],[[56,61,64],[56,61,64],[56,61,64],[56,61,64]],[[57,61,64],[57,61,64],[57,62,66],[57,62,66]],[[56,60,66],[56,61,64],[56,61,63],[54,60,63]]];
+  bars.forEach((bs,b)=>{for(const [lo,hi,d,off] of bs){ev.push([b*12+(off||0),lo,d,.15]);ev.push([b*12+(off||0),hi,d,.12]);}
+    tri[b].forEach((t3,q)=>t3.forEach((n,j)=>ev.push([b*12+q*3+j,n,1.3,.1])));});
+  return{n:'Sonata «Claro de luna»',a:'L. v. Beethoven (1801)',bpm:165,len:48,ev};})();
+// Grieg, La mañana (Peer Gynt, 1875). Corcheas en 6/8.
+const MANANA=(()=>{const ev=[],M=(b,n,d)=>ev.push([b,n,d,.15]);
+  [71,68,66,64,66,68].forEach((n,i)=>M(i,n,1));[71,68,66,64].forEach((n,i)=>M(6+i,n,1));[66,68,66,68].forEach((n,i)=>M(10+i*.5,n,.5));
+  [71,68,71,73,68,73].forEach((n,i)=>M(12+i,n,1));[71,68,66].forEach((n,i)=>M(18+i,n,1));M(21,64,3);
+  for(let b=0;b<4;b++){ev.push([b*6,40,6,.13]);ev.push([b*6,47,6,.08]);[52,56,59].forEach(n=>ev.push([b*6+.02,n,5,.035]));}
+  return{n:'La mañana',a:'E. Grieg (1875)',bpm:170,len:24,ev};})();
+const PLAYLIST=[GYMNO,ELISA,CANON,ODA,MINUET,CUNA,NACHT,REYMONT,PRELUDIO,CLARO,MANANA];
+let clsOn=false,clsBus=null,clsTimer=null,NP=null,plIdx=-1,clsQ=[],clsQi=0,plBag=[];
+/* piano: 1 oscilador con timbre propio (armónicos) + 1 ganancia por nota (antes 2+2), cola según la duración */
+let PWAVE=null;
+function pianoWave(){if(!PWAVE||PWAVE.ctx!==AC)PWAVE={ctx:AC,w:AC.createPeriodicWave(new Float32Array(7),new Float32Array([0,1,.42,.2,.09,.05,.02]))};return PWAVE.w;}
+function piano(f,t,dur,vol,dest){const o=AC.createOscillator(),g=AC.createGain();o.setPeriodicWave(pianoWave());o.frequency.value=f;o.connect(g);g.connect(dest);
+  const rel=.45+Math.min(.85,dur*.6);vol*=.78;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(vol*.45,t+.22);g.gain.exponentialRampToValueAtTime(.0001,t+dur+rel);
+  o.start(t);o.stop(t+dur+rel+.05);}
+/* orden aleatorio sin repetir hasta haber sonado todas (bolsa) */
+function nextPiece(){if(!plBag.length){plBag=PLAYLIST.map((_,i)=>i);for(let i=plBag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[plBag[i],plBag[j]]=[plBag[j],plBag[i]];}
+  if(plBag[0]===plIdx&&plBag.length>1)plBag.push(plBag.shift());}return plBag.shift();}
 function updNP(){const t=NP?`♪ ${NP.n} · ${NP.a}`:'';const a=$('npT');if(a)a.textContent=t;const f=document.querySelector('#arcFoot .np');if(f)f.textContent=t;}
 function queuePiece(t0){
-  let i;do{i=Math.floor(Math.random()*PLAYLIST.length);}while(PLAYLIST.length>1&&i===plIdx);plIdx=i;
+  const i=nextPiece();plIdx=i;
   const P=PLAYLIST[i],spb=60/P.bpm,loop=P.len*spb,reps=Math.max(1,Math.ceil(26/loop));
   const evs=[];for(let r=0;r<reps;r++)for(const [b,n,d,v] of P.ev)evs.push([t0+r*loop+b*spb,mf(n),d*spb,v]);
   evs.sort((a,b)=>a[0]-b[0]);for(const e of evs)clsQ.push(e);
@@ -503,9 +538,13 @@ function pumpClassic(){
   while(clsQi<clsQ.length&&clsQ[clsQi][0]<lim){const e=clsQ[clsQi++];if(e[0]>=now-.03)piano(e[1],Math.max(e[0],now),e[2],e[3],clsBus);}
   if(clsQi>256){clsQ=clsQ.slice(clsQi);clsQi=0;}
 }
-function stopClassic(){clsOn=false;clsQ=[];clsQi=0;if(clsTimer){clearInterval(clsTimer);clsTimer=null;}if(clsBus&&AC){const b=clsBus;b.gain.setTargetAtTime(0,AC.currentTime,.15);setTimeout(()=>{try{b.disconnect();}catch(e){}},900);}clsBus=null;NP=null;updNP();}
+function stopClassic(){clsOn=false;clsQ=[];clsQi=0;if(clsTimer){clearInterval(clsTimer);clsTimer=null;}if(clsBus&&AC){const b=clsBus;b.gain.setTargetAtTime(0,AC.currentTime,.15);setTimeout(()=>{try{b.disconnect();(b._fx||[]).forEach(n=>n.disconnect());}catch(e){}},1600);}clsBus=null;NP=null;updNP();}
 function startClassic(){
-  stopClassic();if(!AC)return;clsOn=true;clsBus=AC.createGain();clsBus.gain.value=1.4;clsBus.connect(musG);
+  stopClassic();if(!AC)return;clsOn=true;clsBus=AC.createGain();clsBus.gain.value=1.4;
+  // sala: filtro suave + eco corto (se crean una vez por sesión de música, no por nota)
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;lp.Q.value=.4;
+  const dl=AC.createDelay(1);dl.delayTime.value=.27;const fb=AC.createGain();fb.gain.value=.26;const wet=AC.createGain();wet.gain.value=.2;
+  clsBus.connect(lp);lp.connect(musG);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(musG);clsBus._fx=[lp,dl,fb,wet];
   let next=queuePiece(AC.currentTime+.2);
   pumpClassic();
   clsTimer=setInterval(()=>{if(!AC||!clsOn)return;if(AC.currentTime>next-2)next=queuePiece(next);pumpClassic();},250);
@@ -896,7 +935,7 @@ const cellX=(T,r,c)=>T.left+r*RX+c*CW;
 const cellY0=r=>r*RY;
 function tryPlace(T,r,c,type,quiet){
   const P=PIECES[type],cell=T.grid[r][c];
-  if(T.budget<P.cost){if(!quiet){toast('Sin presupuesto 🏗️');sfx('no');}return false;}
+  if(T.budget<P.cost){if(!quiet){toast('Sin material 🏗️');sfx('no');if(T===G.P)G._budFail=G.t;}return false;}
   if(type==='escudo'){if(cell.shield>=4){if(!quiet)toast('Esa columna ya tiene escudo');return false;}cell.shield+=hasAcc(T,'pincel')?4:2;}
   else{
     if(type==='base'&&cell.stack.length){if(!quiet){toast('La base va en el suelo');sfx('no');}return false;}
@@ -1528,6 +1567,11 @@ function renderBuild(g){
     const sc=urgent?1+.1*Math.abs(Math.sin(G.t*10)):1;g.save();g.translate(W/2,Math.min(ty,H-130));g.scale(sc,sc);
     g.lineWidth=7;g.strokeStyle='#000';g.strokeText(left.toFixed(1),0,0);g.fillStyle=urgent?'#ff1744':'#c6ff00';g.fillText(left.toFixed(1),0,0);g.restore();g.textBaseline='alphabetic';
   }
+  // material disponible: grande, junto al cronómetro (antes solo en la píldora de arriba)
+  drawBudget(g,Lg);
+  // pista: toca la grilla (dentro de tu grilla mientras está vacía; ya no tapa el nombre del rival)
+  if(G.phase==='build'&&!G.P.placed){const L=Lg.P,a=.55+.35*Math.sin(G.t*5);g.save();g.globalAlpha=a;g.font=`900 italic ${Math.max(12,Math.min(17,L.cs*.27))}px system-ui`;g.textAlign='center';g.textBaseline='middle';
+    g.lineWidth=4;g.strokeStyle='#000';const tx='👆 ELIGE PIEZA Y TOCA LA GRILLA',cy=L.oy+L.cs*ROWS*.36;g.strokeText(tx,L.ox+L.cs*COLS/2,cy);g.fillStyle='#fff';g.fillText(tx,L.ox+L.cs*COLS/2,cy);g.restore();g.textBaseline='alphabetic';}
   // semáforo F1
   if(G.phase==='build'&&left<=3.6){
     const n=left<=3?Math.min(5,Math.floor((3-left)/.6)+1):0,r=Math.min(18,W*.04),gw=r*2.6*5;
@@ -1536,6 +1580,35 @@ function renderBuild(g){
     for(let i=0;i<5;i++){const cx=x0+r*1.3+i*r*2.6;g.beginPath();g.arc(cx,y0,r,0,7);
       if(i<n){g.fillStyle='#ff1744';g.shadowColor='#ff1744';g.shadowBlur=18;}else{g.fillStyle='#3a0a10';g.shadowBlur=0;}g.fill();g.shadowBlur=0;}
   }
+}
+function drawBudget(g,Lg){
+  const P=G.P,L=Lg.P,port=W<H*1.05,fs=Math.min(64,W*.13),tyT=Math.min(L.oy+L.cs*ROWS+L.cs*.95,H-130);
+  if(G._budP!==P){G._budP=P;G._bud=P.budget;G._budAt=-9;G._budFail=-9;G._budD=0;}
+  if(P.budget!==G._bud){G._budD=P.budget-G._bud;G._bud=P.budget;G._budAt=G.t;}
+  const cost=PIECES[G.pieceSel].cost,poor=P.budget<cost,none=P.budget<4;
+  // vertical: bajo el cronómetro · horizontal: sobre tu grilla (entre la barra de arriba y "TU OBRA")
+  const bs=Math.round(port?Math.min(46,Math.max(30,W*.1)):Math.max(24,Math.min(38,(L.oy-84)/1.5))),bw=Math.min(port?W*.62:L.cs*COLS*.62,bs*5.4),bh=bs*1.5;
+  const barTop=H-(G.barH||84)-8;let cx=W/2,cy=tyT+fs*.62+bh*.5+8;
+  if(!port){cx=L.ox+L.cs*COLS/2;cy=L.oy-30-bh/2;}else if(cy+bh/2>barTop)cy=tyT-fs*.55-bh*.5-10;
+  const pop=Math.max(0,1-(G.t-G._budAt)/.28),fail=Math.max(0,1-(G.t-G._budFail)/.4),sh=fail?Math.sin(G.t*60)*6*fail:0;
+  g.save();g.translate(cx+sh,cy);g.scale(1+.22*pop,1+.22*pop);
+  g.fillStyle='rgba(10,4,20,.82)';rr(g,-bw/2,-bh/2,bw,bh,bh*.3);g.fill();
+  g.lineWidth=3;g.strokeStyle=none?'#777':poor||fail?'#ff1744':'#ffd400';g.stroke();
+  g.textBaseline='middle';g.textAlign='left';g.font=`900 ${Math.round(bs*.27)}px system-ui`;g.fillStyle=none?'#aaa':'#ffe9a3';
+  g.fillText('MATERIAL',-bw/2+bh*.32,-bh*.27);
+  g.font=`${bs*.78}px system-ui`;g.fillText('🏗️',-bw/2+bh*.22,bh*.12);
+  g.textAlign='right';g.font=`900 italic ${bs}px Impact,system-ui`;g.lineWidth=6;g.strokeStyle='#000';
+  const txt=none?'0':String(P.budget);g.strokeText(txt,bw/2-bh*.3,bh*.08);g.fillStyle=none?'#888':poor?'#ff5252':'#ffd400';g.fillText(txt,bw/2-bh*.3,bh*.08);
+  g.restore();
+  // aviso bajo el panel si no alcanza para la pieza elegida
+  if(G.phase==='build'&&(poor||none)){g.save();g.font=`900 ${Math.round(bs*.32)}px system-ui`;g.textAlign='center';g.textBaseline='top';g.lineWidth=4;g.strokeStyle='#000';
+    const m=none?'SIN MATERIAL':`TE FALTAN ${cost-P.budget} PARA ${PIECES[G.pieceSel].n.toUpperCase()}`;let mx=cx,my=cy+bh/2+5;
+    if(!port){g.textAlign='left';g.textBaseline='middle';mx=cx+bw/2+10;my=cy;}
+    g.strokeText(m,mx,my);g.fillStyle='#ff8a80';g.fillText(m,mx,my);g.restore();}
+  // gasto: "-8" que sube y se desvanece
+  const k=(G.t-G._budAt)/.7;if(k>=0&&k<1&&G._budD<0){g.save();g.globalAlpha=1-k;g.font=`900 italic ${Math.round(bs*.6)}px Impact,system-ui`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=5;g.strokeStyle='#000';
+    const y=cy-bh*.55-k*bs*.9;g.strokeText(String(G._budD),cx+bw*.32,y);g.fillStyle='#ff8a80';g.fillText(String(G._budD),cx+bw*.32,y);g.restore();}
+  g.textBaseline='alphabetic';
 }
 /* ----- batalla (vista lateral) ----- */
 /* borde superior en pantalla de todo lo que dibuja drawTowerSide (con margen); 0 = pantalla completa */
@@ -1764,7 +1837,7 @@ function updateHud(force){
   }else{if(bar.classList.contains('on'))HUDDIRTY=true;bar.classList.remove('on');}
   if(ph!=='battle'&&ph!=='launch')delete bar.dataset.battle;
   if(force||HUDDIRTY){HUDDIRTY=false;G.hudB=$('hud').getBoundingClientRect().bottom;G.barH=bar.classList.contains('on')?Math.round(bar.getBoundingClientRect().height/8)*8:0;}
-  setTx('hint',G.C.bossAb&&ph!=='build'?'':ph==='build'?'ELIGE PIEZA · TOCA LA GRILLA':ph==='battle'?'ARRASTRA HACIA ATRÁS Y SUELTA PARA LANZAR':'');
+  setTx('hint',G.C.bossAb&&ph!=='build'?'':ph==='build'?'':ph==='battle'?'ARRASTRA HACIA ATRÁS Y SUELTA PARA LANZAR':'');
 }
 function pieceIcon(k){return{ladrillo:'🧱',base:'⬛',pilar:'🏛️',torre:'🏰',escudo:'🛡️'}[k];}
 $('bar').addEventListener('click',e=>{
@@ -2262,7 +2335,7 @@ function showHelp(){
   <div class="btns"><button class="b alt" data-act="close">VOLVER</button></div>`);
 }
 function showCredits(){
-  showCard(`<h2>CRÉDITOS</h2><p><b>TOWRUM</b><br>Un juego de New Player One</p><p>Diseño y producción: Mitchel Muñoz Zúñiga<br>Desarrollo: New Player One + Claude</p><p>Música de batalla original: "Obra en Obra" y "Derrumbe" (New Player One)<br>Menús (dominio público, interpretadas por el juego desde la partitura): Satie, <i>Gymnopédie n.º 1</i> · Beethoven, <i>Para Elisa</i> y <i>Oda a la alegría</i> · Pachelbel, <i>Canon en re</i> · Petzold, <i>Minueto en sol</i> · Brahms, <i>Canción de cuna</i></p><p style="font-size:13px;opacity:.8">Tipografía Bungee © The Bungee Project Authors, licencia SIL Open Font License 1.1</p><p style="opacity:.6;font-size:13px">Versión 1.1 · 2026</p><div class="btns"><button class="b alt" data-act="close">VOLVER</button></div>`);
+  showCard(`<h2>CRÉDITOS</h2><p><b>TOWRUM</b><br>Un juego de New Player One</p><p>Diseño y producción: Mitchel Muñoz Zúñiga<br>Desarrollo: New Player One + Claude</p><p>Música de batalla original: "Obra en Obra" y "Derrumbe" (New Player One)<br>Menús (obras de dominio público, interpretadas por el juego desde la partitura): Satie, <i>Gymnopédie n.º 1</i> · Beethoven, <i>Para Elisa</i>, <i>Oda a la alegría</i> y <i>Claro de luna</i> · Pachelbel, <i>Canon en re</i> · Petzold, <i>Minueto en sol</i> · Brahms, <i>Canción de cuna</i> · Mozart, <i>Pequeña serenata nocturna</i> · Grieg, <i>En la gruta del rey de la montaña</i> y <i>La mañana</i> · Bach, <i>Preludio en do mayor</i></p><p style="font-size:13px;opacity:.8">Tipografía Bungee © The Bungee Project Authors, licencia SIL Open Font License 1.1</p><p style="opacity:.6;font-size:13px">Versión 1.2 · 2026</p><div class="btns"><button class="b alt" data-act="close">VOLVER</button></div>`);
 }
 function pause(){G.paused=true;sfx('back');showCard(`<h2>PAUSA</h2><div class="btns"><button class="b lime" data-act="resume">CONTINUAR</button><button class="b alt" data-act="retry">REINICIAR</button><button class="b alt" data-act="menu">SALIR AL MENÚ</button></div>`,()=>ACT.resume());}
 function showResult(){
