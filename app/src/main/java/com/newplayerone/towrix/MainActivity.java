@@ -25,7 +25,7 @@ import android.widget.FrameLayout;
 import android.window.OnBackInvokedDispatcher;
 
 /**
- * TOWRIX — New Player One
+ * TOWRUM — New Player One
  * Esta pantalla muestra el juego (assets/index.html) a pantalla completa.
  * No necesitas modificar este archivo.
  */
