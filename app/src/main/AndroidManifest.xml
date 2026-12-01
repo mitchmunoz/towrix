@@ -20,7 +20,7 @@
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${admobAppId}" />
         <meta-data
-            android:name="com.newplayerone.towrum.ADMOB_REWARDED_ID"
+            android:name="com.newplayerone.towrix.ADMOB_REWARDED_ID"
             android:value="${admobRewardedId}" />
 
         <!-- TOWRUM se juega en vertical y en horizontal (la batalla se ve más grande en horizontal).

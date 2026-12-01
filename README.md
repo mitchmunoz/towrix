@@ -3,7 +3,7 @@
 Juego de **New Player One**: construyes tu torre vista desde arriba, te subes a la cima y, cuando se apagan las luces de largada, derribas la bandera rival en una batalla en tiempo real.
 
 - **Versión actual:** 1.1 · versionCode 2 (nuevo nombre: TOWRUM, antes TOWRIX)
-- **Paquete:** `com.newplayerone.towrum` (provisorio, ver nota abajo)
+- **Paquete:** `com.newplayerone.towrix` (provisorio, ver nota abajo)
 - **Plataformas:** Android (contenedor WebView nativo, sin Capacitor ni npm). iOS más adelante.
 - **Prototipo jugable (privado):** https://claude.ai/artifact/9ev1p5yQgcGAR4uSbiEHZM
 
@@ -13,8 +13,8 @@ Juego de **New Player One**: construyes tu torre vista desde arriba, te subes a 
 |---|---|
 | `app/src/main/assets/index.html` | El juego completo (HTML5 canvas, un solo archivo, con la tipografía incluida) |
 | `app/src/main/assets/licenses/` | Licencia de la tipografía Bungee (SIL OFL 1.1), va dentro de la app |
-| `app/src/main/java/com/newplayerone/towrum/Ads.java` | Videos con recompensa (AdMob) y consentimiento (UMP), expuestos al juego como `AndroidAds` |
-| `app/src/main/java/com/newplayerone/towrum/MainActivity.java` | Contenedor WebView de Android: pantalla completa, guardado local, botón atrás, pausa al salir, notch y selector de imagen para la bandera |
+| `app/src/main/java/com/newplayerone/towrix/Ads.java` | Videos con recompensa (AdMob) y consentimiento (UMP), expuestos al juego como `AndroidAds` |
+| `app/src/main/java/com/newplayerone/towrix/MainActivity.java` | Contenedor WebView de Android: pantalla completa, guardado local, botón atrás, pausa al salir, notch y selector de imagen para la bandera |
 | `app/src/main/res/mipmap-*/` | Ícono de la app (adaptable, redondo y clásico) |
 | `store/` | Ficha de Google Play: ícono 512, gráfico de funciones, 6 capturas del juego real y textos (`ficha-play-store.md`) |
 | `docs/` | Página web (GitHub Pages): política de privacidad en `docs/privacidad.html` |
@@ -50,7 +50,7 @@ La llave de firma (`.jks`) **nunca** se sube a este repositorio (está en `.giti
 
 ## Notas
 
-- **Nombre de paquete:** `com.newplayerone.towrum` se puede cambiar en `app/build.gradle` mientras la app no esté subida a Google Play. Después de subirla queda fijo para siempre.
+- **Nombre de paquete:** `com.newplayerone.towrix` se puede cambiar en `app/build.gradle` mientras la app no esté subida a Google Play. Después de subirla queda fijo para siempre.
 - **Orientación:** el juego se puede usar en vertical y en horizontal. La batalla se ve más grande en horizontal.
 - **Tipografía:** Bungee va incrustada en `index.html` (subconjunto latino, 14 KB). La app no pide ningún permiso y funciona completa sin internet.
 - **Depurar en un celular:** en builds de prueba (debug) el WebView se puede inspeccionar desde `chrome://inspect` en Chrome de escritorio. En la versión publicada está desactivado.

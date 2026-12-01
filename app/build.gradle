@@ -3,14 +3,14 @@ plugins {
 }
 
 android {
-    namespace 'com.newplayerone.towrum'
+    namespace 'com.newplayerone.towrix'
     compileSdk 36
 
     defaultConfig {
         // ⚠️ El applicationId es el "nombre interno" de la app en Google Play.
         // Una vez que subas la app, NO se puede cambiar nunca.
         // Si al crear la app en Play Console te pide otro nombre de paquete, cámbialo AQUÍ antes de subirla.
-        applicationId "com.newplayerone.towrum"
+        applicationId "com.newplayerone.towrix"
         minSdk 24
         targetSdk 36
         // Cada vez que subas una actualización: suma 1 a versionCode (2, 3, 4...)
