@@ -2,7 +2,7 @@
 
 Juego de **New Player One**: construyes tu torre vista desde arriba, te subes a la cima y, cuando se apagan las luces de largada, derribas la bandera rival en una batalla en tiempo real.
 
-- **Versión actual:** 1.2 · versionCode 3 (material visible en la construcción y 11 piezas de música clásica)
+- **Versión actual:** 1.3 · versionCode 4 (3 mundos nuevos con titanes, 5 materiales nuevos, hitos y desbloqueos, precios más altos)
 - **Paquete:** `com.newplayerone.towrix` (provisorio, ver nota abajo)
 - **Plataformas:** Android (contenedor WebView nativo, sin Capacitor ni npm). iOS más adelante.
 - **Prototipo jugable (privado):** https://claude.ai/artifact/9ev1p5yQgcGAR4uSbiEHZM
@@ -20,12 +20,15 @@ Juego de **New Player One**: construyes tu torre vista desde arriba, te subes a 
 | `docs/` | Página web (GitHub Pages): política de privacidad en `docs/privacidad.html` |
 | `app/build.gradle` | Paquete, versión y SDK (minSdk 24, targetSdk 36) |
 
-## Qué incluye el juego (v1.1)
+## Qué incluye el juego (v1.3)
 
-- **Modo historia:** 5 mundos (Obra Central, Bosque Leñador, Glaciar Eterno, Volcán Furioso, Ciudad Neón), un jefe final cada 10 etapas y hasta 3 estrellas por etapa.
-- **Habilidades especiales** que se ganan venciendo jefes: Tiro triple, Reparar, Terremoto, Meteoro e Imán.
+- **Modo historia:** 8 mundos (Obra Central, Bosque Leñador, Glaciar Eterno, Volcán Furioso, Ciudad Neón, Desierto de Chatarra, Abismo Coral y Ciudadela Celestial), un jefe final cada 10 etapas y hasta 3 estrellas por etapa.
+- **Titanes:** los jefes de los mundos 6, 7 y 8 son gigantes sin torre (Coloso Oxidado, Gólem de Coral y Titán del Trueno). Se les dispara directo, tienen punto débil, ataques con aviso y una defensa propia (no aguanta agua + rayo / caparazón que se rompe congelándolo / esferas protectoras).
+- **Habilidades especiales** que se ganan venciendo jefes: Tiro triple, Reparar, Terremoto, Meteoro, Imán, Remolino, Era de hielo y Tormenta.
+- **11 materiales:** madera, bambú, hielo, piedra, gelatina, acero y los nuevos ferrocreto, cristalita, magmarita, neonio y astralita (más resistentes y con poderes).
+- **Hitos:** personajes, accesorios, mascotas y materiales se desbloquean al llegar a una etapa, ganar partidas, juntar estrellas, hacer combos o vencer jefes (menú HITOS).
 - **Partida rápida** con 4 dificultades.
-- **Taller:** 17 tipos de personaje, ropa, sombreros, lentes, capas, herramientas con poder, mascotas con poder, banderas y celebraciones.
+- **Taller:** 20 tipos de personaje, ropa, sombreros, lentes, capas, herramientas con poder, mascotas con poder, banderas y celebraciones.
 - **Clima de la arena** que cambia durante la batalla y potencia o debilita los poderes.
 - **Calidad gráfica** automática, alta o ahorro.
 

@@ -44,15 +44,21 @@ Arrastra hacia atrás, apunta y suelta. Martillo, agua, rayo, fuego, hielo, escu
 Sol, lluvia, ventarrón, humedad, nevazón, tormenta eléctrica y calma. Cada uno potencia o debilita tus herramientas y cambia durante la batalla.
 
 🗺️ MODO HISTORIA
-Recorre 5 mundos: Obra Central, Bosque Leñador, Glaciar Eterno, Volcán Furioso y Ciudad Neón. Cada mundo tiene rivales con su propio poder, y cada 10 etapas te espera un jefe final con su fortaleza ya armada:
-Grúa-Bot 3000, Termita Reina, Yeti Arquitecto, Gólem de Magma y Ciber-Arquitecta.
-Vencerlos te da habilidades especiales (Tiro triple, Reparar, Terremoto, Meteoro e Imán) y desbloquea su personaje. Gana hasta 3 ⭐ por etapa.
+Recorre 8 mundos: Obra Central, Bosque Leñador, Glaciar Eterno, Volcán Furioso, Ciudad Neón, Desierto de Chatarra, Abismo Coral y Ciudadela Celestial. Cada mundo tiene rivales con su propio poder, y cada 10 etapas te espera un jefe final:
+Grúa-Bot 3000, Termita Reina, Yeti Arquitecto, Gólem de Magma y Ciber-Arquitecta defienden su fortaleza ya armada.
+Vencerlos te da habilidades especiales (Tiro triple, Reparar, Terremoto, Meteoro, Imán, Remolino, Era de hielo y Tormenta) y desbloquea su personaje. Gana hasta 3 ⭐ por etapa.
 
-🧱 6 MATERIALES
-Madera, bambú, hielo, piedra, gelatina y acero. Cada uno se comporta distinto: el acero es firme pero conduce el rayo, la gelatina hace rebotar los golpes y el hielo se derrite con fuego.
+🗿 TITANES GIGANTES
+En los últimos mundos los jefes no tienen torre: son titanes enormes y hay que dispararles a ellos. Busca su punto débil, esquiva sus rocas, olas y rayos, y descubre su defensa: el Coloso Oxidado no aguanta 💧 + ⚡, al Gólem de Coral hay que congelarle el caparazón y el Titán del Trueno se protege con esferas que debes romper primero.
+
+🧱 11 MATERIALES
+Madera, bambú, hielo, piedra, gelatina, acero y 5 materiales legendarios: ferrocreto, cristalita, magmarita, neonio y astralita. Cada uno se comporta distinto: el acero conduce el rayo, la gelatina hace rebotar los golpes, la cristalita devuelve martillazos, el neonio se repara solo y la astralita aguanta el doble.
+
+🏅 HITOS Y DESBLOQUEOS
+Llega a nuevas etapas, gana partidas, junta estrellas y haz combos para desbloquear personajes, accesorios, mascotas y materiales.
 
 🧑‍🔧 ARMA TU OBRERO
-17 personajes, 7 estilos de arte (caricatura, 32 bits, 8 bits, realista, bloques, blanco y negro y mano alzada), sombreros, lentes, capas, ropa, banderas (¡incluso con tu propia imagen!) y celebraciones. Además, 12 mascotas y 9 herramientas con poderes que te ayudan en la batalla.
+20 personajes, 7 estilos de arte (caricatura, 32 bits, 8 bits, realista, bloques, blanco y negro y mano alzada), sombreros, lentes, capas, ropa, banderas (¡incluso con tu propia imagen!) y celebraciones. Además, 12 mascotas y 9 herramientas con poderes que te ayudan en la batalla.
 
 🎮 PARTIDA RÁPIDA
 4 dificultades: Fácil, Normal, Difícil y Locura.
