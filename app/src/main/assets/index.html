@@ -1536,7 +1536,7 @@ function finish(){
   }
   SV.coins+=coins;SV.earned+=coins;
   // hitos: qué se desbloqueó en esta partida
-  const unl=[];if(G.unl0){const now=unlockedKeys();for(const x of gatedList())if(now.has(x.key)&&!G.unl0.has(x.key)&&!(camp&&camp.unlock&&x.key==='type:'+camp.unlock))unl.push(x);}
+  const unl=[];if(G.unl0){const now=unlockedKeys();for(const x of gatedList())if(now.has(x.key)&&!G.unl0.has(x.key)&&!(camp&&camp.unlock&&x.key==='type:'+camp.unlock)&&!(x.cat==='mat'?SV.mats&&SV.mats[x.key.slice(4)]:SV.own[x.key]))unl.push(x);}
   if(unl.length)setTimeout(()=>sfx('flagpop'),400);
   save();
   G.result={w,coins,remaining,camp,unl};playSong('menu');showResult();
