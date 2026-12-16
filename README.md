@@ -2,7 +2,7 @@
 
 Juego de **New Player One**: construyes tu torre vista desde arriba, te subes a la cima y, cuando se apagan las luces de largada, derribas la bandera rival en una batalla en tiempo real.
 
-- **Versión actual:** 1.3 · versionCode 4 (3 mundos nuevos con titanes, 5 materiales nuevos, hitos y desbloqueos, precios más altos)
+- **Versión actual:** 1.3.2 · versionCode 6 (punto débil de los titanes corregido; 3 mundos nuevos con titanes, 5 materiales nuevos, hitos y desbloqueos, precios más altos)
 - **Paquete:** `com.newplayerone.towrix` (provisorio, ver nota abajo)
 - **Plataformas:** Android (contenedor WebView nativo, sin Capacitor ni npm). iOS más adelante.
 - **Prototipo jugable (privado):** https://claude.ai/artifact/9ev1p5yQgcGAR4uSbiEHZM
